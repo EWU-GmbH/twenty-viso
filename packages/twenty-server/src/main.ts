@@ -78,7 +78,10 @@ const bootstrap = async () => {
   // Inject the server url in the frontend page
   generateFrontConfig();
 
-  await app.listen(twentyConfigService.get('NODE_PORT'));
+  // Use PORT when set (e.g. by Railway, Heroku) so the app listens on the correct port
+  const port =
+    process.env.PORT ?? twentyConfigService.get('NODE_PORT');
+  await app.listen(port);
 };
 
 bootstrap();
